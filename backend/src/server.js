@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
@@ -13,6 +14,9 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Autorise seulement notre front : en local, puis en ligne (Vercel)
+app.use(cors({ origin: ['http://localhost:5173', process.env.CLIENT_URL] }));
 
 // Lit le corps JSON des requêtes et le range dans req.body
 app.use(express.json());

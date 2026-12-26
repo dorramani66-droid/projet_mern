@@ -110,7 +110,13 @@ h1 {
   background-color: #1e40af;
 }
 
-.btn-theme {
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Boutons de la navbar : thème et déconnexion */
+.btn-nav {
   background-color: transparent;
   color: white;
   border: 1px solid white;
@@ -147,6 +153,39 @@ h1 {
   margin-bottom: 8px;
 }
 
+/* ---------- Formulaires ---------- */
+.form-card {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.form-card form {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+}
+
+.message-erreur {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 16px;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   text-align: center;
@@ -164,6 +203,16 @@ h1 {
 .dark .card {
   background-color: #1f2937;
   border-color: #374151;
+}
+
+.dark input {
+  background-color: #111827;
+  color: #f3f4f6;
+}
+
+/* Le bleu par défaut des liens est illisible sur fond sombre */
+.dark .card a {
+  color: #93c5fd;
 }
 
 .dark .footer {
