@@ -1,0 +1,16 @@
+{
+  "name": "club-etudiant-api",
+  "version": "1.0.0",
+  "description": "API REST du Club Étudiant (projet MERN)",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}
