@@ -3,6 +3,10 @@ const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
+const carteRoutes = require('./routes/carteRoutes');
+const evenementRoutes = require('./routes/evenementRoutes');
+const atelierRoutes = require('./routes/atelierRoutes');
+const avisRoutes = require('./routes/avisRoutes');
 
 // Charge le fichier .env dans process.env, avant toute lecture de variable
 dotenv.config();
@@ -13,6 +17,15 @@ const PORT = process.env.PORT || 5000;
 // Lit le corps JSON des requêtes et le range dans req.body
 app.use(express.json());
 
+// Sans corps envoyé, req.body vaut undefined : on met un objet vide
+// pour que les contrôleurs répondent 400 au lieu de planter en 500
+app.use((req, res, next) => {
+  if (!req.body) {
+    req.body = {};
+  }
+  next();
+});
+
 // Route d'accueil : permet de vérifier que l'API répond
 app.get('/', (req, res) => {
   res.status(200).json({ message: 'API du Club Étudiant opérationnelle' });
@@ -21,6 +34,10 @@ app.get('/', (req, res) => {
 // Montage des routeurs
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/cartes', carteRoutes);
+app.use('/api/evenements', evenementRoutes);
+app.use('/api/ateliers', atelierRoutes);
+app.use('/api/avis', avisRoutes);
 
 // On se connecte d'abord à la base : sans elle, l'API ne sert à rien
 (async () => {
