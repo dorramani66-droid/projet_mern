@@ -8,6 +8,10 @@ export default function AtelierForm({ atelier, onEnregistrer, onAnnuler }) {
   const [erreur, setErreur] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Un id doit être unique dans la page : on ajoute l'_id de l'atelier,
+  // pour que chaque label vise le champ de son propre formulaire
+  const suffixe = atelier ? atelier._id : 'nouveau';
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!titre.trim() || !description.trim()) {
@@ -35,27 +39,27 @@ export default function AtelierForm({ atelier, onEnregistrer, onAnnuler }) {
       <h3>{atelier ? "Modifier l'atelier" : 'Ajouter un atelier'}</h3>
       {erreur && <p className="message-erreur">{erreur}</p>}
 
-      <label htmlFor="titre">Titre</label>
+      <label htmlFor={`titre-${suffixe}`}>Titre</label>
       <input
-        id="titre"
+        id={`titre-${suffixe}`}
         type="text"
         value={titre}
         onChange={(e) => setTitre(e.target.value)}
         required
       />
 
-      <label htmlFor="description">Description</label>
+      <label htmlFor={`description-${suffixe}`}>Description</label>
       <textarea
-        id="description"
+        id={`description-${suffixe}`}
         rows="3"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         required
       />
 
-      <label htmlFor="duree">Durée en minutes</label>
+      <label htmlFor={`duree-${suffixe}`}>Durée en minutes</label>
       <input
-        id="duree"
+        id={`duree-${suffixe}`}
         type="number"
         min="1"
         value={duree}
