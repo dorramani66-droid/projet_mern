@@ -6,6 +6,9 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Accueil from './pages/Accueil';
 import EvenementList from './pages/EvenementList';
 import EvenementDetail from './pages/EvenementDetail';
+import EvenementCreate from './pages/EvenementCreate';
+import EvenementEdit from './pages/EvenementEdit';
+import GestionAteliers from './pages/GestionAteliers';
 import MesEvenements from './pages/MesEvenements';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -33,6 +36,9 @@ export default function App() {
           <Route path="profil" element={<ProtectedRoute><Profil /></ProtectedRoute>} />
 
           {/* Pages réservées aux admins */}
+          <Route path="evenements/nouveau" element={<ProtectedRoute adminOnly><EvenementCreate /></ProtectedRoute>} />
+          <Route path="evenements/:id/modifier" element={<ProtectedRoute adminOnly><EvenementEdit /></ProtectedRoute>} />
+          <Route path="evenements/:id/ateliers" element={<ProtectedRoute adminOnly><GestionAteliers /></ProtectedRoute>} />
           <Route path="membres" element={<ProtectedRoute adminOnly><Membres /></ProtectedRoute>} />
 
           {/* * = toutes les adresses non prévues au-dessus */}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import api from '../services/api';
 import { showToast } from '../redux/uiSlice';
@@ -11,6 +11,7 @@ export default function EvenementDetail() {
   const { id } = useParams(); // le :id de l'adresse /evenements/:id
   const user = useSelector((state) => state.auth.user);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const [evenement, setEvenement] = useState(null);
   const [ateliers, setAteliers] = useState([]);
@@ -21,6 +22,7 @@ export default function EvenementDetail() {
   const [erreurAction, setErreurAction] = useState(''); // erreur après un clic
   const [envoi, setEnvoi] = useState(false); // vrai pendant l'inscription
   const [enModification, setEnModification] = useState(false); // avis en cours de modification
+  const [confirmation, setConfirmation] = useState(false); // demande de confirmation avant suppression
 
   // [id] : on recharge si l'adresse passe à un autre événement
   useEffect(() => {
@@ -104,6 +106,19 @@ export default function EvenementDetail() {
     }
   };
 
+  const handleSupprimerEvenement = async () => {
+    try {
+      setErreurAction('');
+      setEnvoi(true);
+      await api.delete(`/evenements/${id}`);
+      dispatch(showToast('Événement supprimé'));
+      navigate('/evenements'); // cette page n'existe plus
+    } catch (err) {
+      setErreurAction(err.response?.data?.message || 'Impossible de contacter le serveur');
+      setEnvoi(false);
+    }
+  };
+
   if (loading) return <p>Chargement de l'événement...</p>;
   if (error) return <p className="message-erreur">{error}</p>;
 
@@ -111,7 +126,8 @@ export default function EvenementDetail() {
   // Ici les _id sont du texte (JSON), donc === suffit, sans toString.
   const places = evenement.capacite - evenement.participants.length;
   const estInscrit = user && evenement.participants.some((p) => p._id === user._id);
-  const monAvis = user && avis.find((a) => a.auteur._id === user._id);
+  const monAvis = user && avis.find((a) => a.auteur?._id === user._id);
+  const estAdmin = user?.role === 'admin';
 
   return (
     <div>
@@ -124,6 +140,31 @@ export default function EvenementDetail() {
         <p>Lieu : {evenement.lieu}</p>
         <p>{places > 0 ? `Places restantes : ${places}` : 'Complet'}</p>
       </section>
+
+      {estAdmin && !confirmation && (
+        <div className="actions section">
+          <Link to={`/evenements/${id}/modifier`} className="btn">Modifier l'événement</Link>
+          <Link to={`/evenements/${id}/ateliers`} className="btn">Gérer les ateliers</Link>
+          <button type="button" className="btn btn-danger" onClick={() => setConfirmation(true)}>
+            Supprimer l'événement
+          </button>
+        </div>
+      )}
+
+      {/* La suppression est définitive : on demande un deuxième clic */}
+      {estAdmin && confirmation && (
+        <div className="card section">
+          <p>Supprimer cet événement, ses ateliers et ses avis ?</p>
+          <div className="actions">
+            <button type="button" className="btn btn-danger" onClick={handleSupprimerEvenement} disabled={envoi}>
+              Oui, supprimer
+            </button>
+            <button type="button" className="btn btn-secondaire" onClick={() => setConfirmation(false)}>
+              Non, annuler
+            </button>
+          </div>
+        </div>
+      )}
 
       {erreurAction && <p className="message-erreur">{erreurAction}</p>}
 
@@ -176,7 +217,8 @@ export default function EvenementDetail() {
             <AvisCard
               key={a._id}
               avis={a}
-              estAuteur={user && a.auteur._id === user._id}
+              estAuteur={user && a.auteur?._id === user._id}
+              estAdmin={estAdmin}
               onModifier={() => setEnModification(true)}
               onSupprimer={() => handleSupprimerAvis(a._id)}
             />

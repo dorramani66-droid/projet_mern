@@ -188,6 +188,23 @@ h2 {
   margin-bottom: 16px;
 }
 
+/* ---------- Tableau des membres ---------- */
+.tableau {
+  overflow-x: auto; /* sur un petit écran, seul le tableau défile */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #d1d5db;
+}
+
 /* ---------- Formulaires ---------- */
 .form-card {
   max-width: 420px;
@@ -268,6 +285,11 @@ textarea {
 
 .dark .contenu .btn {
   color: white;
+}
+
+.dark th,
+.dark td {
+  border-color: #374151;
 }
 
 .dark .footer {

@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import api from '../services/api';
 import EvenementCard from '../components/EvenementCard';
 
 export default function EvenementList() {
+  const user = useSelector((state) => state.auth.user);
   const [evenements, setEvenements] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -37,6 +40,12 @@ export default function EvenementList() {
   return (
     <div>
       <h1>Événements</h1>
+
+      {user?.role === 'admin' && (
+        <p className="section">
+          <Link to="/evenements/nouveau" className="btn">Nouvel événement</Link>
+        </p>
+      )}
 
       <label htmlFor="recherche">Rechercher par titre ou par lieu</label>
       <input
