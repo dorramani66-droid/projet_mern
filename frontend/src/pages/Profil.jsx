@@ -1,18 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
+import CarteForm from '../components/CarteForm';
+import PasswordForm from '../components/PasswordForm';
 
-// La carte de membre et le changement de mot de passe viendront à la phase 7
 export default function Profil() {
   const [profil, setProfil] = useState(null);
+  const [carte, setCarte] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // [] : on charge le profil une seule fois, à l'ouverture de la page
+  // [] : on charge le profil et la carte une seule fois, à l'ouverture de la page
   useEffect(() => {
     async function fetchProfil() {
       try {
-        const res = await api.get('/users/profile'); // le jeton est ajouté par api.js
-        setProfil(res.data);
+        const resProfil = await api.get('/users/profile'); // le jeton est ajouté par api.js
+        const resCarte = await api.get('/cartes/me');
+        setProfil(resProfil.data);
+        setCarte(resCarte.data);
       } catch (err) {
         setError(err.response?.data?.message || 'Impossible de contacter le serveur');
       } finally {
@@ -26,11 +30,18 @@ export default function Profil() {
   if (error) return <p className="message-erreur">{error}</p>;
 
   return (
-    <div className="card">
+    <div>
       <h1>Mon profil</h1>
-      <p>Nom : {profil.name}</p>
-      <p>Email : {profil.email}</p>
-      <p>Rôle : {profil.role === 'admin' ? 'Administrateur' : 'Membre'}</p>
+      <div className="card-grid">
+        <div className="card">
+          <h2>Mes informations</h2>
+          <p>Nom : {profil.name}</p>
+          <p>Email : {profil.email}</p>
+          <p>Rôle : {profil.role === 'admin' ? 'Administrateur' : 'Membre'}</p>
+        </div>
+        <CarteForm carte={carte} />
+        <PasswordForm />
+      </div>
     </div>
   );
 }

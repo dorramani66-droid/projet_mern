@@ -5,6 +5,8 @@ import RootLayout from './layouts/RootLayout';
 import ProtectedRoute from './components/ProtectedRoute';
 import Accueil from './pages/Accueil';
 import EvenementList from './pages/EvenementList';
+import EvenementDetail from './pages/EvenementDetail';
+import MesEvenements from './pages/MesEvenements';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profil from './pages/Profil';
@@ -22,10 +24,12 @@ export default function App() {
         <Route path="/" element={<RootLayout />}>
           <Route index element={<Accueil />} />
           <Route path="evenements" element={<EvenementList />} />
+          <Route path="evenements/:id" element={<EvenementDetail />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
 
           {/* Pages pour un membre connecté */}
+          <Route path="mes-evenements" element={<ProtectedRoute><MesEvenements /></ProtectedRoute>} />
           <Route path="profil" element={<ProtectedRoute><Profil /></ProtectedRoute>} />
 
           {/* Pages réservées aux admins */}

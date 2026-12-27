@@ -16,6 +16,11 @@ h1 {
   margin-bottom: 12px;
 }
 
+h2 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
 .container {
   width: 100%;
   max-width: 1000px;
@@ -41,6 +46,14 @@ h1 {
   flex: 1;
   padding-top: 32px;
   padding-bottom: 32px;
+}
+
+.section {
+  margin: 24px 0;
+}
+
+.liste {
+  padding-left: 20px;
 }
 
 .page-centree {
@@ -115,6 +128,24 @@ h1 {
   cursor: not-allowed;
 }
 
+.btn-secondaire,
+.btn-secondaire:hover {
+  background-color: #4b5563;
+}
+
+.btn-danger,
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+/* Boutons placés côte à côte */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 /* Boutons de la navbar : thème et déconnexion */
 .btn-nav {
   background-color: transparent;
@@ -153,6 +184,10 @@ h1 {
   margin-bottom: 8px;
 }
 
+.avis {
+  margin-bottom: 16px;
+}
+
 /* ---------- Formulaires ---------- */
 .form-card {
   max-width: 420px;
@@ -169,10 +204,13 @@ label {
   margin-bottom: 4px;
 }
 
-input {
+input,
+select,
+textarea {
   width: 100%;
   padding: 10px;
   margin-bottom: 16px;
+  font-family: inherit; /* sinon textarea utilise une autre police */
   font-size: 1rem;
   border: 1px solid #9ca3af;
   border-radius: 6px;
@@ -184,6 +222,17 @@ input {
   border-radius: 6px;
   padding: 10px;
   margin-bottom: 16px;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; /* reste visible même si on fait défiler la page */
+  right: 16px;
+  bottom: 16px;
+  background-color: #166534;
+  color: white;
+  border-radius: 6px;
+  padding: 12px 20px;
 }
 
 /* ---------- Footer ---------- */
@@ -205,14 +254,20 @@ input {
   border-color: #374151;
 }
 
-.dark input {
+.dark input,
+.dark select,
+.dark textarea {
   background-color: #111827;
   color: #f3f4f6;
 }
 
 /* Le bleu par défaut des liens est illisible sur fond sombre */
-.dark .card a {
+.dark .contenu a {
   color: #93c5fd;
+}
+
+.dark .contenu .btn {
+  color: white;
 }
 
 .dark .footer {

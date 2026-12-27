@@ -36,6 +36,7 @@ export default function Navbar() {
           {/* Connecté : profil et déconnexion. Visiteur : connexion et inscription */}
           {user ? (
             <>
+              <NavLink to="/mes-evenements" className={classeLien}>Mes événements</NavLink>
               <NavLink to="/profil" className={classeLien}>Profil</NavLink>
               <button type="button" className="btn-nav" onClick={handleLogout}>
                 Déconnexion ({user.name})
